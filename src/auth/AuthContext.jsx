@@ -1,6 +1,5 @@
 import {createContext, useCallback, useContext, useEffect, useMemo, useState} from 'react';
 import {api, setUnauthorizedHandler, tokenStore} from '../api/client';
-import {nativeGoogleSignOut} from './nativeGoogle';
 
 const AuthContext = createContext(null);
 
@@ -11,7 +10,6 @@ export function AuthProvider({children}) {
   const logout = useCallback(() => {
     tokenStore.set(null);
     setUser(null);
-    nativeGoogleSignOut();
   }, []);
 
   useEffect(() => {

@@ -2,7 +2,6 @@ import {useState} from 'react';
 import {GoogleLogin} from '@react-oauth/google';
 import {api} from '../api/client';
 import {useAuth} from '../auth/AuthContext';
-import {isNative, nativeGoogleSignIn} from '../auth/nativeGoogle';
 import {config, googleConfigured} from '../config';
 
 export default function LoginPage() {
@@ -32,12 +31,8 @@ export default function LoginPage() {
         <p className="tagline">Fun learning games for little sprouts.</p>
         <p>Ask a grown-up to sign in with Google to save your stars.</p>
 
-        {!googleReady && <p className="warn">Google sign-in is not set up yet. Add VITE_GOOGLE_CLIENT_ID to web/.env.local.</p>}
-        {googleReady && (isNative() ? (
-          <button className="google" disabled={busy} onClick={() => run(async () => api.googleLogin(await nativeGoogleSignIn()))}>
-            Sign in with Google
-          </button>
-        ) : (
+        {!googleReady && <p className="warn">Google sign-in is not set up yet. Add VITE_GOOGLE_CLIENT_ID to .env.local.</p>}
+        {googleReady && (
           <div className="google-wrap">
             <GoogleLogin
               onSuccess={cred => run(() => api.googleLogin(cred.credential))}
@@ -45,7 +40,7 @@ export default function LoginPage() {
               shape="pill" size="large" text="signin_with"
             />
           </div>
-        ))}
+        )}
 
         {config.devLogin && (
           <form className="dev" onSubmit={e => { e.preventDefault(); run(() => api.devLogin(dev.name, dev.email)); }}>

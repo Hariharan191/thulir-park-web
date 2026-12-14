@@ -6,7 +6,7 @@ Thulir Park is split into three repositories:
 |---|---|
 | [thulir-park-api](https://github.com/Hariharan191/thulir-park-api) | ASP.NET Core (.NET 10) API: Google sign-in, JWT, Excel storage, paging |
 | [thulir-park-web](https://github.com/Hariharan191/thulir-park-web) | React website (the games) |
-| [thulir-park-android](https://github.com/Hariharan191/thulir-park-android) | Android app (Capacitor) that packages the website |
+| [thulir-park-android](https://github.com/Hariharan191/thulir-park-android) | Standalone Android app (React + Capacitor), its own copy of the games |
 
 ## Games
 
@@ -70,4 +70,4 @@ npm run dev                   # http://localhost:5173
 
 Repository **variables** (Settings → Secrets and variables → Actions → Variables): `VITE_API_URL` (deployed API URL), `VITE_GOOGLE_CLIENT_ID`, `VITE_BASE` (e.g. `/thulir-park-web/` for Pages), `DEPLOY_PAGES`.
 
-After a website change, run the **Android CI/CD** workflow in `thulir-park-android` to package it into a new APK.
+The Android app (`thulir-park-android`) has its own copy of the games. When you change a game here, copy the change there too.
